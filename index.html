@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f8">
+<title>حاسبة المطعم التفاعلية</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--muted:#667085;--line:#e5e9ef;--green:#167d66;--soft:#eaf5f1;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:850px;margin:auto;padding:16px 13px 40px}.hero{background:#123d35;color:#fff;padding:21px;border-radius:19px;margin-bottom:14px}.hero h1{margin:0 0 5px;font-size:23px}.hero p{margin:0;color:#d7e9e3;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #152b3b08}.card h2{font-size:16px;margin:0 0 14px}.muted{color:var(--muted);font-size:12px}.sliderbox{background:#f7f9fa;border-radius:13px;padding:12px;margin:10px 0}.sliderhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.value{font-size:18px;font-weight:750;color:var(--green);white-space:nowrap}input[type=range]{width:100%;accent-color:var(--green);margin:12px 0 3px}input[type=number],input[type=text],select{width:100%;border:1px solid #d7dee6;border-radius:9px;padding:10px;font-size:15px;background:#fff;color:var(--ink)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px;margin:8px 0}.field label{font-size:12px;color:var(--muted)}.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi{background:var(--soft);border-radius:13px;padding:13px}.kpi small{display:block;color:var(--muted);font-size:11px}.kpi strong{display:block;font-size:25px;color:#12634f;margin:2px 0}.kpi em{font-style:normal;font-size:11px;color:var(--muted)}.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}.line:last-child{border:0}.btn{border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:700;padding:11px 14px;font-size:14px;cursor:pointer}.btn.alt{background:#edf1f4;color:#25313b}.btn.danger{background:#fff0ef;color:var(--red);padding:7px 10px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ingredient{display:grid;grid-template-columns:1.15fr .85fr .9fr auto;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ingredient.head{font-size:11px;color:var(--muted);font-weight:700}.ingredient input,.ingredient select{min-width:0;padding:8px;font-size:13px}.pill{display:inline-block;background:#eaf5f1;color:#12634f;border-radius:20px;padding:4px 9px;font-size:11px}.warning{background:#fff8e7;border:1px solid #f3dfae;padding:11px;border-radius:11px;font-size:12px;color:#684d13}.footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+@media(max-width:540px){.ingredient{grid-template-columns:1fr 1fr}.ingredient.head{display:none}.ingredient .del{grid-column:2}.hero h1{font-size:20px}.kpi strong{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><h1>حاسبة المطعم التفاعلية</h1><p>تحكم بالسعر والمصاريف ومكونات الساندوتش أو الوجبة، وشاهد نقطة التعادل تتحدث مباشرة.</p></header>
+
+<section class="card">
+<h2>١. سعر البيع</h2>
+<div class="sliderbox">
+ <div class="sliderhead"><span>سعر بيع الوحدة</span><span class="value" id="priceV">10.00 ريال</span></div>
+ <input id="price" type="range" min="3" max="50" step=".25" value="10">
+ <div class="sliderhead muted"><span>3 ريال</span><span>50 ريال</span></div>
+</div>
+<div class="two">
+ <div class="field"><label>اسم المنتج أو الوجبة</label><input id="product" type="text" value="وجبة دجاج"></div>
+ <div class="field"><label>الكمية المستهدفة يومياً (اختياري)</label><input id="target" type="number" min="0" value="80"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>٢. المصاريف الثابتة</h2>
+<div class="sliderbox">
+ <div class="sliderhead"><span>المصاريف الأخرى سنوياً</span><span class="value" id="expenseV">110,000 ريال</span></div>
+ <input id="expense" type="range" min="0" max="300000" step="1000" value="110000">
+</div>
+<div class="sliderbox">
+ <div class="sliderhead"><span>الإيجار سنوياً</span><span class="value" id="rentV">60,000 ريال</span></div>
+ <input id="rent" type="range" min="0" max="200000" step="1000" value="60000">
+</div>
+<div class="two">
+ <div class="field"><label>أيام التشغيل بالسنة</label><input id="days" type="number" min="1" max="366" value="365"></div>
+ <div class="field"><label>أيام التشغيل بالشهر</label><input id="monthDays" type="number" min="1" max="31" value="30"></div>
+</div>
+<div class="line"><span>إجمالي المصاريف الثابتة السنوية</span><b id="fixedTotal">170,000 ريال</b></div>
+<p class="muted">الإيجار يضاف إلى المصاريف الأخرى. لا تكرر الإيجار داخل مبلغ المصاريف الأخرى.</p>
+</section>
+
+<section class="card">
+<h2>٣. مكونات المنتج الواحد</h2>
+<p class="muted">اكتب تكلفة الكمية المستخدمة في وحدة واحدة. يمكنك إضافة مكونات جديدة أو حذفها.</p>
+<div class="ingredient head"><span>المكوّن</span><span>التصنيف</span><span>التكلفة</span><span></span></div>
+<div id="ingredients"></div>
+<div class="actions"><button class="btn" id="add">＋ إضافة مكوّن</button><button class="btn alt" id="presets">إضافة مكونات الوجبة</button></div>
+</section>
+
+<section class="card">
+<h2>٤. نتيجة تكلفة وتسعير المنتج</h2>
+<div class="kpis">
+ <div class="kpi"><small>تكلفة الوحدة كاملة</small><strong id="unitCost">3.50</strong><em>ريال</em></div>
+ <div class="kpi"><small>المتبقي بعد المكونات</small><strong id="remain">6.50</strong><em>ريال من كل وحدة</em></div>
+ <div class="kpi"><small>سعر البيع المقترح</small><strong id="suggested">5.00</strong><em>حسب هامش الربح المختار</em></div>
+ <div class="kpi"><small>هامش الربح الحالي</small><strong id="marginNow">65%</strong><em>قبل المصاريف الثابتة</em></div>
+</div>
+<div class="sliderbox" style="margin-top:13px">
+ <div class="sliderhead"><span>هامش الربح المستهدف</span><span class="value" id="marginV">30%</span></div>
+ <input id="margin" type="range" min="0" max="80" step="1" value="30">
+</div>
+<div class="line"><span>تكلفة الدجاج</span><b id="chickenCost">2.50 ريال</b></div>
+<div class="line"><span>تكلفة الخبز</span><b id="breadCost">1.00 ريال</b></div>
+<div class="line"><span>باقي المكونات</span><b id="otherCost">0.00 ريال</b></div>
+</section>
+
+<section class="card">
+<h2>٥. نقطة التعادل — بدون ربح أو خسارة</h2>
+<div class="kpis">
+ <div class="kpi"><small>المطلوب يومياً</small><strong id="beDay">—</strong><em>وحدة</em></div>
+ <div class="kpi"><small>المطلوب أسبوعياً</small><strong id="beWeek">—</strong><em>وحدة</em></div>
+ <div class="kpi"><small>المطلوب شهرياً</small><strong id="beMonth">—</strong><em>وحدة</em></div>
+ <div class="kpi"><small>المطلوب سنوياً</small><strong id="beYear">—</strong><em>وحدة</em></div>
+</div>
+<div class="line"><span>المبيعات اليومية عند التعادل</span><b id="salesDay">—</b></div>
+<div class="line"><span>احتياج الدجاج يومياً</span><b id="chickenNeed">—</b></div>
+<div class="line"><span>احتياج الخبز يومياً</span><b id="breadNeed">—</b></div>
+<div class="line"><span>مقارنة هدف البيع اليومي</span><b id="targetStatus">—</b></div>
+<div class="warning" style="margin-top:12px">الحساب يفترض أن المكونات المسجلة هي كل التكاليف المتغيرة للوحدة. أضف التغليف والزيوت والصلصات والعمولات والهدر وغيرها إذا كانت لديك.</div>
+</section>
+<div class="actions"><button class="btn alt" id="reset">إعادة الإعدادات الأصلية</button><button class="btn alt" onclick="window.print()">طباعة الحاسبة</button></div>
+<div class="footer">تعمل هذه الحاسبة كملف مستقل على جهازك ولا تحتاج إلى اتصال بالإنترنت.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2}):'—';
+const whole=n=>Number.isFinite(n)?Math.ceil(n).toLocaleString('en-US'):'—';
+let uid=0;
+function addItem(name,cat,cost){
+ const id=++uid,el=document.createElement('div');el.className='ingredient';el.dataset.id=id;
+ el.innerHTML=`<input class="iname" type="text" aria-label="اسم المكون" value="${name||''}" placeholder="اسم المكوّن">
+ <select class="icat"><option>بروتين</option><option>خبز</option><option>خضروات</option><option>مشروب</option><option>حلى</option><option>بطاطس / جانب</option><option>صوص</option><option>تغليف</option><option>إضافات أخرى</option></select>
+ <input class="icost" type="number" min="0" step=".05" value="${cost||0}" aria-label="تكلفة المكوّن">
+ <button class="btn danger del">حذف</button>`;
+ el.querySelector('.icat').value=cat||'إضافات أخرى';
+ el.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',calc));
+ el.querySelector('.del').onclick=()=>{el.remove();calc()};
+ $('ingredients').appendChild(el);calc();
+}
+const initial=[['دجاج','بروتين',2.5],['خبز','خبز',1],['خضروات','خضروات',0.75],['صوص','صوص',0.5],['مشروب','مشروب',0],['حلى','حلى',0],['بطاطس','بطاطس / جانب',0],['تغليف','تغليف',0]];
+function rows(){return [...document.querySelectorAll('.ingredient')].map(e=>({name:e.querySelector('.iname').value,cat:e.querySelector('.icat').value,cost:Math.max(0,+e.querySelector('.icost').value||0)}))}
+function calc(){
+ const items=rows(),total=items.reduce((a,b)=>a+b.cost,0),price=+$('price').value,fixed=+$('expense').value + +$('rent').value,days=Math.max(1,+$('days').value||365),margin=+$('margin').value;
+ const contribution=price-total,year=contribution>0?fixed/contribution:Infinity,day=year/days;
+ $('priceV').textContent=fmt(price)+' ريال';$('expenseV').textContent=(+$('expense').value).toLocaleString('en-US')+' ريال';$('rentV').textContent=(+$('rent').value).toLocaleString('en-US')+' ريال';$('fixedTotal').textContent=fixed.toLocaleString('en-US')+' ريال';$('marginV').textContent=margin+'%';
+ $('unitCost').textContent=fmt(total);$('remain').textContent=fmt(contribution);$('suggested').textContent=fmt(total/(1-margin/100));$('marginNow').textContent=price>0?fmt(contribution/price*100)+'%':'—';
+ const chicken=items.filter(x=>x.cat==='بروتين').reduce((a,b)=>a+b.cost,0),bread=items.filter(x=>x.cat==='خبز').reduce((a,b)=>a+b.cost,0),other=total-chicken-bread;
+ $('chickenCost').textContent=fmt(chicken)+' ريال';$('breadCost').textContent=fmt(bread)+' ريال';$('otherCost').textContent=fmt(other)+' ريال';
+ $('beDay').textContent=whole(day);$('beWeek').textContent=whole(year/52*7);$('beMonth').textContent=whole(year/12);$('beYear').textContent=whole(year);
+ $('salesDay').textContent=Number.isFinite(day)?fmt(Math.ceil(day)*price)+' ريال':'السعر لا يغطي تكلفة المنتج';
+ const chickenYield=10; $('chickenNeed').textContent=chicken>0?fmt(Math.ceil(day)/chickenYield)+' كيلو تقريباً*':'—';
+ $('breadNeed').textContent=bread>0?whole(day)+' حبة':'—';
+ const target=+$('target').value||0;$('targetStatus').textContent=contribution<=0?'سعر البيع لا يغطي التكلفة':target?(target>=Math.ceil(day)?'الهدف يغطي التعادل':'الهدف أقل من التعادل'):'لم تحدد هدفاً';
+}
+$('price').oninput=calc;$('expense').oninput=calc;$('rent').oninput=calc;$('margin').oninput=calc;
+['days','monthDays','target','product'].forEach(id=>$(id).addEventListener('input',calc));
+$('add').onclick=()=>addItem('','إضافات أخرى',0);
+$('presets').onclick=()=>[['مشروب','مشروب',0],['حلى','حلى',0],['بطاطس / جانب','بطاطس / جانب',0],['تغليف','تغليف',0],['إضافات','إضافات أخرى',0]].forEach(x=>addItem(...x));
+$('reset').onclick=()=>{ $('price').value=10;$('expense').value=110000;$('rent').value=60000;$('days').value=365;$('monthDays').value=30;$('margin').value=30;$('product').value='وجبة دجاج';$('target').value=80;$('ingredients').innerHTML='';uid=0;initial.forEach(x=>addItem(...x));calc();};
+initial.forEach(x=>addItem(...x));calc();
+</script>
+</body></html>
