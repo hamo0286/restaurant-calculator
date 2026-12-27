@@ -121,8 +121,10 @@ function calc(){
  $('breadNeed').textContent=bread>0?whole(day)+' حبة':'—';
  const target=+$('target').value||0;$('targetStatus').textContent=contribution<=0?'سعر البيع لا يغطي التكلفة':target?(target>=Math.ceil(day)?'الهدف يغطي التعادل':'الهدف أقل من التعادل'):'لم تحدد هدفاً';
 }
-$('price').oninput=calc;$('expense').oninput=calc;$('rent').oninput=calc;$('margin').oninput=calc;
-['days','monthDays','target','product'].forEach(id=>$(id).addEventListener('input',calc));
+['price','expense','rent','margin'].forEach(id=>{const el=$(id);el.addEventListener('input',calc,{passive:true});el.addEventListener('change',calc);});
+['days','monthDays','target','product'].forEach(id=>{const el=$(id);el.addEventListener('input',calc);el.addEventListener('change',calc);});
+document.addEventListener('input',e=>{if(e.target.matches('input[type=range]'))calc();},{passive:true});
+document.addEventListener('change',e=>{if(e.target.matches('input[type=range]'))calc();});
 $('add').onclick=()=>addItem('','إضافات أخرى',0);
 $('presets').onclick=()=>[['مشروب','مشروب',0],['حلى','حلى',0],['بطاطس / جانب','بطاطس / جانب',0],['تغليف','تغليف',0],['إضافات','إضافات أخرى',0]].forEach(x=>addItem(...x));
 $('reset').onclick=()=>{ $('price').value=10;$('expense').value=110000;$('rent').value=60000;$('days').value=365;$('monthDays').value=30;$('margin').value=30;$('product').value='وجبة دجاج';$('target').value=80;$('ingredients').innerHTML='';uid=0;initial.forEach(x=>addItem(...x));calc();};
